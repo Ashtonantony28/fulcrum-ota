@@ -1,0 +1,13 @@
+PASS  lint 5 files: 0 errors  0 errors, 0 warnings
+PASS  lint: no undeclared locals  0 warnings
+PASS  AABBBBAA/BBAAAABB is common-centroid  dx=0.0 dy=0.0
+PASS  AABB is flagged as NOT common-centroid  dx=-2.0
+PASS  ABAB rejected (would short drains)  error(): fulcrumSdNets: finger 1 (B) would share a drain with the other device; 
+PASS  PCell evaluates with default parameters  884 rectangles, 6 terminals
+PASS  SKILL PCell output (SKY130 GDS) is Magic-DRC clean  0 DRC errors 
+PASS  extracted PCell has 16 active + 4 dummy fingers  20 nfet devices
+PASS  netgen LVS: SKILL PCell matches its reference netlist  ['Circuits match uniquely.']
+PASS  match report on Fulcrum layout: input pair M1/M2 common-centroid  dx=0.0000 dy=0.0000 um
+PASS  match report on Fulcrum layout: mirror load M3/M4 common-centroid  dx=0.0000 dy=0.0000 um
+PASS  match report on Fulcrum layout: bias M5/M8 common-centroid  dx=0.0000 dy=0.0000 um
+PASS  PCell runs with the gpdk045 table (no li1 layers)  Cont,Metal1,Metal2,Nimp,Oxide,Pimp,Poly,Via1

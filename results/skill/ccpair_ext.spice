@@ -1,0 +1,25 @@
+* NGSPICE file created from fulcrumCcPair.ext - technology: sky130A
+
+.subckt fulcrumCcPair B DB DA S GB GA
+X0 S GB DB B sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X1 S GA DA B sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X2 DA GA S B sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X3 S GA DA B sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X4 DB GB S B sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X5 DB GB S B sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X6 DA GA S B sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X7 S B S B sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=11.2 ps=67.2 w=2 l=1
+X8 S GB DB B sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X9 DB GB S B sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X10 S B S B sky130_fd_pr__nfet_01v8 ad=0.8 pd=4.8 as=0 ps=0 w=2 l=1
+X11 S GA DA B sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X12 DB GB S B sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X13 S GB DB B sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X14 S B S B sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0 ps=0 w=2 l=1
+X15 S GA DA B sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X16 DA GA S B sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X17 S B S B sky130_fd_pr__nfet_01v8 ad=0.8 pd=4.8 as=0 ps=0 w=2 l=1
+X18 DA GA S B sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X19 S GB DB B sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+.ends
+

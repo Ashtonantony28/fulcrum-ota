@@ -1,0 +1,99 @@
+| units: 500000 tech: sky130A format: MIT
+x vdd vdd vdd vdd d=64000,1760 l=200 w=800 x=-1359 y=7130 sky130_fd_pr__pfet_01v8_lvt
+x inn n1 tail vss s=16000,480 d=16000,480 l=200 w=400 x=320 y=4054 sky130_fd_pr__nfet_01v8
+x ibias out vss vss s=16000,480 d=16000,480 l=200 w=400 x=-1359 y=664 sky130_fd_pr__nfet_01v8
+x ibias tail vss vss s=16000,480 d=16000,480 l=200 w=400 x=600 y=1722 sky130_fd_pr__nfet_01v8
+x ibias vss out vss s=16000,480 d=16000,480 l=200 w=400 x=1720 y=664 sky130_fd_pr__nfet_01v8
+x n2 vdd out vdd s=32000,880 d=32000,880 l=200 w=800 x=-519 y=7130 sky130_fd_pr__pfet_01v8_lvt
+x n2 vdd out vdd s=32000,880 d=32000,880 l=200 w=800 x=-1079 y=7130 sky130_fd_pr__pfet_01v8_lvt
+x ibias out vss vss s=16000,480 d=16000,480 l=200 w=400 x=880 y=664 sky130_fd_pr__nfet_01v8
+x inp tail n2 vss s=16000,480 d=16000,480 l=200 w=400 x=40 y=3420 sky130_fd_pr__nfet_01v8
+x vss vss vss vss d=16000,480 l=200 w=400 x=880 y=1722 sky130_fd_pr__nfet_01v8
+x ibias out vss vss s=16000,480 d=16000,480 l=200 w=400 x=320 y=664 sky130_fd_pr__nfet_01v8
+x n2 out vdd vdd s=32000,880 d=32000,880 l=200 w=800 x=-799 y=7130 sky130_fd_pr__pfet_01v8_lvt
+x vss tail tail vss d=16000,480 l=200 w=400 x=1160 y=3420 sky130_fd_pr__nfet_01v8
+x ibias vss tail vss s=16000,480 d=16000,480 l=200 w=400 x=320 y=1722 sky130_fd_pr__nfet_01v8
+x n2 out vdd vdd s=32000,880 d=32000,880 l=200 w=800 x=-239 y=7130 sky130_fd_pr__pfet_01v8_lvt
+x inn tail n1 vss s=16000,480 d=16000,480 l=200 w=400 x=600 y=3420 sky130_fd_pr__nfet_01v8
+x ibias out vss vss s=16000,480 d=16000,480 l=200 w=400 x=-1919 y=664 sky130_fd_pr__nfet_01v8
+x n1 vdd n2 vdd s=16000,480 d=16000,480 l=400 w=400 x=40 y=6072 sky130_fd_pr__pfet_01v8_lvt
+x vss tail tail vss d=32000,960 l=200 w=400 x=-1359 y=4054 sky130_fd_pr__nfet_01v8
+x ibias vss out vss s=16000,480 d=16000,480 l=200 w=400 x=-2199 y=664 sky130_fd_pr__nfet_01v8
+x n1 vdd n1 vdd s=16000,480 d=16000,480 l=400 w=400 x=1000 y=6072 sky130_fd_pr__pfet_01v8_lvt
+x vdd vdd vdd vdd d=16000,480 l=400 w=400 x=1960 y=6072 sky130_fd_pr__pfet_01v8_lvt
+x inp n2 tail vss s=16000,480 d=16000,480 l=200 w=400 x=320 y=3420 sky130_fd_pr__nfet_01v8
+x inn n1 tail vss s=16000,480 d=16000,480 l=200 w=400 x=880 y=3420 sky130_fd_pr__nfet_01v8
+x ibias vss out vss s=16000,480 d=16000,480 l=200 w=400 x=-1079 y=664 sky130_fd_pr__nfet_01v8
+x inn tail n1 vss s=16000,480 d=16000,480 l=200 w=400 x=-519 y=4054 sky130_fd_pr__nfet_01v8
+x ibias out vss vss s=16000,480 d=16000,480 l=200 w=400 x=2000 y=664 sky130_fd_pr__nfet_01v8
+x inp tail n2 vss s=16000,480 d=16000,480 l=200 w=400 x=-1079 y=4054 sky130_fd_pr__nfet_01v8
+x ibias out vss vss s=16000,480 d=16000,480 l=200 w=400 x=1440 y=664 sky130_fd_pr__nfet_01v8
+x n2 vdd out vdd s=32000,880 d=32000,880 l=200 w=800 x=40 y=7130 sky130_fd_pr__pfet_01v8_lvt
+x ibias vss out vss s=16000,480 d=16000,480 l=200 w=400 x=-519 y=664 sky130_fd_pr__nfet_01v8
+x vdd vdd vdd vdd d=32000,880 l=200 w=800 x=1160 y=7130 sky130_fd_pr__pfet_01v8_lvt
+x a_4245_4518# nz n2 vss s=30240,1004 d=30240,1004 l=1168 w=0 x=4245 y=4518 sky130_fd_pr__res_high_po_0p35
+x nz out s=21239000,35770 l=4400 w=4400 x=4780 y=2902 sky130_fd_pr__cap_mim_m3_1
+x n2 vdd out vdd s=32000,880 d=32000,880 l=200 w=800 x=600 y=7130 sky130_fd_pr__pfet_01v8_lvt
+x n1 n2 vdd vdd s=16000,480 d=16000,480 l=400 w=400 x=-439 y=6072 sky130_fd_pr__pfet_01v8_lvt
+x inp n2 tail vss s=16000,480 d=16000,480 l=200 w=400 x=-799 y=4054 sky130_fd_pr__nfet_01v8
+x inn n1 tail vss s=16000,480 d=16000,480 l=200 w=400 x=-239 y=4054 sky130_fd_pr__nfet_01v8
+x n1 n1 vdd vdd s=16000,480 d=16000,480 l=400 w=400 x=-1399 y=6072 sky130_fd_pr__pfet_01v8_lvt
+x ibias tail vss vss s=16000,480 d=16000,480 l=200 w=400 x=-519 y=1722 sky130_fd_pr__nfet_01v8
+x ibias vss out vss s=16000,480 d=16000,480 l=200 w=400 x=-1639 y=664 sky130_fd_pr__nfet_01v8
+x n2 out vdd vdd s=32000,880 d=32000,880 l=200 w=800 x=320 y=7130 sky130_fd_pr__pfet_01v8_lvt
+x n2 out vdd vdd s=32000,880 d=32000,880 l=200 w=800 x=880 y=7130 sky130_fd_pr__pfet_01v8_lvt
+x vss vss vss vss d=32000,960 l=200 w=400 x=-1079 y=1722 sky130_fd_pr__nfet_01v8
+x vdd vdd vdd vdd d=32000,960 l=400 w=400 x=-2359 y=6072 sky130_fd_pr__pfet_01v8_lvt
+x vss tail tail vss d=32000,960 l=200 w=400 x=-1359 y=3420 sky130_fd_pr__nfet_01v8
+x ibias vss tail vss s=16000,480 d=16000,480 l=200 w=400 x=-799 y=1722 sky130_fd_pr__nfet_01v8
+x ibias vss ibias vss s=16000,480 d=16000,480 l=200 w=400 x=-239 y=1722 sky130_fd_pr__nfet_01v8
+x ibias vss out vss s=16000,480 d=16000,480 l=200 w=400 x=600 y=664 sky130_fd_pr__nfet_01v8
+x vss vss vss vss d=16000,480 l=200 w=400 x=2280 y=664 sky130_fd_pr__nfet_01v8
+x inn tail n1 vss s=16000,480 d=16000,480 l=200 w=400 x=40 y=4054 sky130_fd_pr__nfet_01v8
+x inp tail n2 vss s=16000,480 d=16000,480 l=200 w=400 x=-519 y=3420 sky130_fd_pr__nfet_01v8
+x vss tail tail vss d=16000,480 l=200 w=400 x=1160 y=4054 sky130_fd_pr__nfet_01v8
+x inn tail n1 vss s=16000,480 d=16000,480 l=200 w=400 x=-1079 y=3420 sky130_fd_pr__nfet_01v8
+x ibias vss out vss s=16000,480 d=16000,480 l=200 w=400 x=1160 y=664 sky130_fd_pr__nfet_01v8
+x inp tail n2 vss s=16000,480 d=16000,480 l=200 w=400 x=600 y=4054 sky130_fd_pr__nfet_01v8
+x ibias out vss vss s=16000,480 d=16000,480 l=200 w=400 x=-799 y=664 sky130_fd_pr__nfet_01v8
+x inn n1 tail vss s=16000,480 d=16000,480 l=200 w=400 x=-799 y=3420 sky130_fd_pr__nfet_01v8
+x ibias out vss vss s=16000,480 d=16000,480 l=200 w=400 x=-239 y=664 sky130_fd_pr__nfet_01v8
+x n1 vdd n2 vdd s=16000,480 d=16000,480 l=400 w=400 x=-919 y=6072 sky130_fd_pr__pfet_01v8_lvt
+x inp n2 tail vss s=16000,480 d=16000,480 l=200 w=400 x=-239 y=3420 sky130_fd_pr__nfet_01v8
+x ibias vss out vss s=16000,480 d=16000,480 l=200 w=400 x=40 y=664 sky130_fd_pr__nfet_01v8
+x vss vss vss vss d=32000,960 l=200 w=400 x=-2479 y=664 sky130_fd_pr__nfet_01v8
+x n1 vdd n1 vdd s=16000,480 d=16000,480 l=400 w=400 x=-1879 y=6072 sky130_fd_pr__pfet_01v8_lvt
+x n1 n2 vdd vdd s=16000,480 d=16000,480 l=400 w=400 x=520 y=6072 sky130_fd_pr__pfet_01v8_lvt
+x n1 n1 vdd vdd s=16000,480 d=16000,480 l=400 w=400 x=1480 y=6072 sky130_fd_pr__pfet_01v8_lvt
+x inp n2 tail vss s=16000,480 d=16000,480 l=200 w=400 x=880 y=4054 sky130_fd_pr__nfet_01v8
+x ibias ibias vss vss s=16000,480 d=16000,480 l=200 w=400 x=40 y=1722 sky130_fd_pr__nfet_01v8
+C n2 n1 3.4
+C n2 tail 3.3
+C n2 vdd 8.2
+C n2 out 3.5
+C n1 tail 5.0
+C n1 vdd 11.7
+C nz out 41.9
+C tail ibias 2.4
+C vdd out 4.3
+C out ibias 2.5
+C ibias0 16.2
+R ibias 8386
+C inn0 3.2
+R inn 2686
+C inp0 5.9
+R inp 3665
+C out0 17.9
+R out 18586
+C vdd0 56.5
+R vdd 61540
+R vss 133367
+R a_4245_4518# 5336
+C tail0 9.6
+R tail 16508
+C nz0 4.9
+R nz 192
+C n10 2.6
+R n1 9661
+C n20 2.9
+R n2 10274

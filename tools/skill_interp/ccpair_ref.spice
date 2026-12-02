@@ -1,0 +1,8 @@
+* Reference netlist for the SKILL fulcrumCcPair PCell (default parameters):
+* 2 rows AABBBBAA / BBAAAABB, W = 2 um, L = 1 um fingers, 1 dummy each row end.
+* Dummy gates are strapped to the guard ring (bulk B); dummy S/D sit on S.
+.subckt fulcrumCcPair S DA DB GA GB B
+XMA DA GA S B sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=8
+XMB DB GB S B sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=8
+XMD S B S B sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=4
+.ends fulcrumCcPair

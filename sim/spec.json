@@ -1,0 +1,178 @@
+[
+ {
+  "name": "DC gain (typ)",
+  "source": "typ",
+  "key": "a0_db",
+  "op": ">=",
+  "limit": 70,
+  "unit": "dB"
+ },
+ {
+  "name": "DC gain (all corners)",
+  "source": "corners",
+  "key": "a0_db",
+  "op": ">=",
+  "limit": 60,
+  "unit": "dB"
+ },
+ {
+  "name": "UGF (typ)",
+  "source": "typ",
+  "key": "ugf_hz",
+  "op": ">=",
+  "limit": 15,
+  "unit": "MHz",
+  "scale": 1e-06
+ },
+ {
+  "name": "UGF (all corners)",
+  "source": "corners",
+  "key": "ugf_hz",
+  "op": ">=",
+  "limit": 8,
+  "unit": "MHz",
+  "scale": 1e-06
+ },
+ {
+  "name": "Phase margin (typ)",
+  "source": "typ",
+  "key": "pm_deg",
+  "op": ">=",
+  "limit": 60,
+  "unit": "deg"
+ },
+ {
+  "name": "Phase margin (all corners)",
+  "source": "corners",
+  "key": "pm_deg",
+  "op": ">=",
+  "limit": 45,
+  "unit": "deg"
+ },
+ {
+  "name": "Slew rate rise (typ)",
+  "source": "typ",
+  "key": "sr_rise",
+  "op": ">=",
+  "limit": 10,
+  "unit": "V/us",
+  "scale": 1e-06
+ },
+ {
+  "name": "Slew rate fall (typ)",
+  "source": "typ",
+  "key": "sr_fall",
+  "op": ">=",
+  "limit": 10,
+  "unit": "V/us",
+  "scale": 1e-06
+ },
+ {
+  "name": "Slew rate rise (all corners)",
+  "source": "corners",
+  "key": "sr_rise",
+  "op": ">=",
+  "limit": 5,
+  "unit": "V/us",
+  "scale": 1e-06
+ },
+ {
+  "name": "Slew rate fall (all corners)",
+  "source": "corners",
+  "key": "sr_fall",
+  "op": ">=",
+  "limit": 5,
+  "unit": "V/us",
+  "scale": 1e-06
+ },
+ {
+  "name": "CMRR at DC (typ)",
+  "source": "typ",
+  "key": "cmrr_db",
+  "op": ">=",
+  "limit": 60,
+  "unit": "dB"
+ },
+ {
+  "name": "CMRR at DC (all corners)",
+  "source": "corners",
+  "key": "cmrr_db",
+  "op": ">=",
+  "limit": 50,
+  "unit": "dB"
+ },
+ {
+  "name": "PSRR+ at DC (typ)",
+  "source": "typ",
+  "key": "psrr_db",
+  "op": ">=",
+  "limit": 60,
+  "unit": "dB"
+ },
+ {
+  "name": "PSRR+ at DC (all corners)",
+  "source": "corners",
+  "key": "psrr_db",
+  "op": ">=",
+  "limit": 50,
+  "unit": "dB"
+ },
+ {
+  "name": "Power (typ)",
+  "source": "typ",
+  "key": "power",
+  "op": "<=",
+  "limit": 300,
+  "unit": "uW",
+  "scale": 1000000.0
+ },
+ {
+  "name": "Power (all corners)",
+  "source": "corners",
+  "key": "power",
+  "op": "<=",
+  "limit": 400,
+  "unit": "uW",
+  "scale": 1000000.0
+ },
+ {
+  "name": "Offset 3-sigma (Monte Carlo)",
+  "source": "mc",
+  "key": "offset_mv",
+  "op": "<=",
+  "limit": 9,
+  "unit": "mV"
+ },
+ {
+  "name": "Output swing low (typ)",
+  "source": "typ",
+  "key": "swing_lo",
+  "op": "<=",
+  "limit": 0.3,
+  "unit": "V"
+ },
+ {
+  "name": "Output swing high (typ)",
+  "source": "typ",
+  "key": "swing_hi",
+  "op": ">=",
+  "limit": 1.35,
+  "unit": "V"
+ },
+ {
+  "name": "Output swing low (all corners)",
+  "source": "corners",
+  "key": "swing_lo",
+  "op": "<=",
+  "limit": 0.35,
+  "unit": "V"
+ },
+ {
+  "name": "Output headroom to VDD (all corners)",
+  "source": "corners",
+  "key": "swing_headroom_hi",
+  "op": "<=",
+  "limit": 0.5,
+  "unit": "V"
+ }
+]

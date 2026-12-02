@@ -1,0 +1,18 @@
+Fulcrum matching report for fulcrum/fulcrum_ota/layout
+tolerance 0.0100 um
+
+Group 0: ("M1" "M2")
+  M1      units   8  area    16.000 um2  centroid (  -0.0000,   19.6850)  orient (("R0" 8))
+  M2      units   8  area    16.000 um2  centroid (  -0.0000,   19.6850)  orient (("R0" 8))
+  centroid offset: dx 0.0000 um  dy 0.0000 um  -> PASS
+
+Group 1: ("M3" "M4")
+  M3      units   4  area    16.000 um2  centroid (   0.0000,   31.3600)  orient (("R0" 4))
+  M4      units   4  area    16.000 um2  centroid (   0.0000,   31.3600)  orient (("R0" 4))
+  centroid offset: dx 0.0000 um  dy 0.0000 um  -> PASS
+
+Group 2: ("M5" "M8")
+  M5      units   4  area     8.000 um2  centroid (   0.0000,    9.6100)  orient (("R0" 4))
+  M8      units   2  area     4.000 um2  centroid (   0.0000,    9.6100)  orient (("R0" 2))
+  centroid offset: dx 0.0000 um  dy 0.0000 um  -> PASS
+

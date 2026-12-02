@@ -1,0 +1,74 @@
+;; fulcrumCorners.ocn -- OCEAN corner sweep for the Fulcrum OTA in Spectre
+;;
+;; Re-runs the same tests as sim/run.py (open-loop AC, unity-gain step) on the
+;; Virtuoso schematic so the Spectre numbers can be compared with ngspice.
+;;
+;; Usage (CIW or `ocean -nograph < fulcrumCorners.ocn`):
+;;   1. Draw the testbench schematic  <lib>/fulcrum_tb/schematic  with the
+;;      OTA in unity-gain AC configuration: VDD source "V0" (DC = vdd),
+;;      input source "V1" (DC = vcm, AC = 1), 1 TH inductor out->inn,
+;;      1 TF cap inn->vcm node, CL = 2 pF, ideal 10 uA current into ibias.
+;;      Name the output net "out" and the input net "inp".
+;;   2. Edit the four settings below (library, model file, corner sections).
+;;   3. load("fulcrumCorners.ocn")  -> writes fulcrumCorners.csv
+;;
+;; The model file / section names are PDK specific; the defaults are for the
+;; Cadence gpdk045 install.  For a CMC PDK use the section names from its
+;; corner documentation.
+
+fulcrumLib      = "fulcrum"
+fulcrumCell     = "fulcrum_tb"
+fulcrumModel    = "/CMC/kits/gpdk045/models/spectre/gpdk045.scs"   ; <-- edit
+fulcrumSections = list("tt" "ff" "ss" "fs" "sf")                    ; <-- edit
+fulcrumTemps    = list(-40 27 125)
+fulcrumVdds     = list(0.9 1.0 1.1)        ; gpdk045 core supply +/-10 %
+fulcrumCsv      = "./fulcrumCorners.csv"
+
+procedure(fulcrumRunPoint(section tempC vdd)
+  ;; One corner: AC + transient, returns a list of the measured values.
+  let((gainDb ugf pm sr vout)
+    simulator('spectre)
+    design(fulcrumLib fulcrumCell "schematic")
+    resultsDir(sprintf(nil "./simulation/fulcrum_%s_%d_%g" section tempC vdd))
+    modelFile(list(fulcrumModel section))
+    desVar("vdd" vdd)
+    desVar("vcm" vdd / 2.0)
+    temp(tempC)
+    analysis('ac ?start 1 ?stop 1e10 ?dec 40)
+    analysis('tran ?stop 2.2e-6)
+    save('v "/out")
+    run()
+    selectResult('ac)
+    vout   = v("/out")
+    gainDb = value(dB20(vout) 1.0)
+    ugf    = unityGainFreq(vout)
+    pm     = phaseMargin(vout)
+    selectResult('tran)
+    ;; 20-80 % slew of the rising edge (x-window 0.2 us .. 1.2 us)
+    sr     = slewRate(v("/out") 0.2e-6 t 1.2e-6 t 20 80 nil "time")
+    list(section tempC vdd gainDb ugf pm sr)
+  )
+)
+
+procedure(fulcrumRunCorners()
+  let((port row n)
+    port = outfile(fulcrumCsv)
+    fprintf(port "corner,temp,vdd,a0_db,ugf_hz,pm_deg,slew_v_per_s\n")
+    n = 0
+    foreach(sec fulcrumSections
+      foreach(tc fulcrumTemps
+        foreach(vd fulcrumVdds
+          row = fulcrumRunPoint(sec tc vd)
+          fprintf(port "%s,%d,%g,%g,%g,%g,%g\n"
+                  nth(0 row) nth(1 row) nth(2 row) nth(3 row) nth(4 row) nth(5 row) nth(6 row))
+          n = n + 1
+        )
+      )
+    )
+    close(port)
+    printf("fulcrumCorners: %d corners written to %s\n" n fulcrumCsv)
+    n
+  )
+)
+
+fulcrumRunCorners()

@@ -1,0 +1,73 @@
+* NGSPICE file created from fulcrum_ota.ext - technology: sky130A
+
+.subckt fulcrum_ota vdd vss inp inn out ibias
+X0 vdd vdd vdd vdd sky130_fd_pr__pfet_01v8_lvt ad=1.6 pd=8.8 as=16.8 ps=95.2 w=4 l=1
+X1 tail inn n1 vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X2 vss ibias out vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X3 vss ibias tail vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X4 out ibias vss vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X5 out n2 vdd vdd sky130_fd_pr__pfet_01v8_lvt ad=0.8 pd=4.4 as=0.8 ps=4.4 w=4 l=1
+X6 out n2 vdd vdd sky130_fd_pr__pfet_01v8_lvt ad=0.8 pd=4.4 as=0.8 ps=4.4 w=4 l=1
+X7 vss ibias out vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X8 n2 inp tail vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X9 vss vss vss vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=13.6 ps=81.6 w=2 l=1
+X10 vss ibias out vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X11 vdd n2 out vdd sky130_fd_pr__pfet_01v8_lvt ad=0.8 pd=4.4 as=0.8 ps=4.4 w=4 l=1
+X12 tail vss tail vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=12.8 ps=76.8 w=2 l=1
+X13 tail ibias vss vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X14 vdd n2 out vdd sky130_fd_pr__pfet_01v8_lvt ad=0.8 pd=4.4 as=0.8 ps=4.4 w=4 l=1
+X15 n1 inn tail vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X16 vss ibias out vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X17 n2 n1 vdd vdd sky130_fd_pr__pfet_01v8_lvt ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=2
+X18 tail vss tail vss sky130_fd_pr__nfet_01v8 ad=0.8 pd=4.8 as=0 ps=0 w=2 l=1
+X19 out ibias vss vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X20 n1 n1 vdd vdd sky130_fd_pr__pfet_01v8_lvt ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=2
+X21 vdd vdd vdd vdd sky130_fd_pr__pfet_01v8_lvt ad=0.4 pd=2.4 as=0 ps=0 w=2 l=2
+X22 tail inp n2 vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X23 tail inn n1 vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X24 out ibias vss vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X25 n1 inn tail vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X26 vss ibias out vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X27 n2 inp tail vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X28 vss ibias out vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X29 out n2 vdd vdd sky130_fd_pr__pfet_01v8_lvt ad=0.8 pd=4.4 as=0.8 ps=4.4 w=4 l=1
+X30 out ibias vss vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X31 vdd vdd vdd vdd sky130_fd_pr__pfet_01v8_lvt ad=0.8 pd=4.4 as=0 ps=0 w=4 l=1
+X32 a_4245_5686# n2 vss sky130_fd_pr__res_high_po_0p35 l=6
+X33 a_4245_5686# out sky130_fd_pr__cap_mim_m3_1 l=22 w=22
+X34 out n2 vdd vdd sky130_fd_pr__pfet_01v8_lvt ad=0.8 pd=4.4 as=0.8 ps=4.4 w=4 l=1
+X35 vdd n1 n2 vdd sky130_fd_pr__pfet_01v8_lvt ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=2
+X36 tail inp n2 vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X37 tail inn n1 vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X38 vdd n1 n1 vdd sky130_fd_pr__pfet_01v8_lvt ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=2
+X39 vss ibias tail vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X40 out ibias vss vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X41 vdd n2 out vdd sky130_fd_pr__pfet_01v8_lvt ad=0.8 pd=4.4 as=0.8 ps=4.4 w=4 l=1
+X42 vdd n2 out vdd sky130_fd_pr__pfet_01v8_lvt ad=0.8 pd=4.4 as=0.8 ps=4.4 w=4 l=1
+X43 vss vss vss vss sky130_fd_pr__nfet_01v8 ad=0.8 pd=4.8 as=0 ps=0 w=2 l=1
+X44 vdd vdd vdd vdd sky130_fd_pr__pfet_01v8_lvt ad=0.8 pd=4.8 as=0 ps=0 w=2 l=2
+X45 tail vss tail vss sky130_fd_pr__nfet_01v8 ad=0.8 pd=4.8 as=0 ps=0 w=2 l=1
+X46 tail ibias vss vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X47 ibias ibias vss vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X48 out ibias vss vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X49 vss vss vss vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0 ps=0 w=2 l=1
+X50 n1 inn tail vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X51 n2 inp tail vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X52 tail vss tail vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0 ps=0 w=2 l=1
+X53 n1 inn tail vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X54 out ibias vss vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X55 n2 inp tail vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X56 vss ibias out vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X57 tail inn n1 vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X58 vss ibias out vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X59 n2 n1 vdd vdd sky130_fd_pr__pfet_01v8_lvt ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=2
+X60 tail inp n2 vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X61 out ibias vss vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X62 vss vss vss vss sky130_fd_pr__nfet_01v8 ad=0.8 pd=4.8 as=0 ps=0 w=2 l=1
+X63 n1 n1 vdd vdd sky130_fd_pr__pfet_01v8_lvt ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=2
+X64 vdd n1 n2 vdd sky130_fd_pr__pfet_01v8_lvt ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=2
+X65 vdd n1 n1 vdd sky130_fd_pr__pfet_01v8_lvt ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=2
+X66 tail inp n2 vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+X67 vss ibias ibias vss sky130_fd_pr__nfet_01v8 ad=0.4 pd=2.4 as=0.4 ps=2.4 w=2 l=1
+.ends
+

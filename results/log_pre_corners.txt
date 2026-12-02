@@ -1,0 +1,11 @@
+  a0_db      min 62.16  max 73.1
+  ugf_hz     min 1.985e+07  max 3.585e+07
+  pm_deg     min 66.41  max 76.08
+  sr_rise    min 1.663e+07  max 1.893e+07
+  sr_fall    min 1.357e+07  max 1.691e+07
+  cmrr_db    min 55.7  max 69.14
+  psrr_db    min 66.91  max 78.49
+  power      min 0.0001759  max 0.0002191
+  swing_lo   min 0.2045  max 0.348
+  swing_hi   min 1.171  max 1.609
+  45 corners, 0 failed to simulate

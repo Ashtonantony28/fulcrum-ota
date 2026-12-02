@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+layout/out/*.ext
+layout/out/*.tcl
+layout/out/*.log
+layout/out/run*.tcl
+layout/out/sky130A_setup.tcl
+results/skill/*.tcl
+results/skill/dbg*
+simulation/

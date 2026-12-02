@@ -1,0 +1,101 @@
+* Fulcrum OTA: two-stage Miller-compensated CMOS op-amp, SkyWater SKY130 (1.8 V)
+* Pins: vdd vss inp inn out ibias  (ibias: 10 uA reference current flows INTO this pin)
+*
+* This netlist is written finger-for-finger as drawn in the layout
+* (layout/gen_layout.py), including the dummy devices, so the same file is the
+* simulation netlist and the LVS reference.  Every finger is its own instance
+* (XM1_0 ... XM1_7) so the Monte Carlo mismatch model draws an independent
+* threshold/beta error per finger, as in silicon.  Writing m=8 instead makes
+* ngspice draw ONE error for all eight fingers sized by a single finger's area,
+* which overstates offset by about sqrt(8) (measured: 4.3 mV vs 1.5 mV sigma).
+*
+*   Device  Type            Finger W/L   Fingers  Total W   Role
+*   M1,M2   nfet_01v8       2 / 1        8 each   16 um     input pair, 2-D common centroid (2 rows AABBBBAA / BBAAAABB)
+*   M3,M4   pfet_01v8_lvt   2 / 2        4 each    8 um     mirror load, interdigitated AABBBBAA
+*   M5      nfet_01v8       2 / 1        4         8 um     tail (2 x Ibias)
+*   M8      nfet_01v8       2 / 1        2         4 um     bias diode (centre of the 5 5 8 8 5 5 row)
+*   M6      pfet_01v8_lvt   4 / 1        8        32 um     second stage
+*   M7      nfet_01v8       2 / 1       16        32 um     second-stage sink (8 x Ibias)
+*   RZ      res_high_po_0p35  L = 6 um                      nulling resistor (~5.6 kOhm)
+*   CC      cap_mim_m3_1    22 x 22 um                      Miller capacitor (~1 pF)
+*   MD*     dummies (gate tied off, no current)
+*
+* Low-Vt PMOS keeps the diode-connected load from starving the input pair at
+* VDD = 1.62 V; the long (L = 2) load lowers gm3/gm1 and its offset contribution.
+* Balance: (W/L)6/(W/L)4 = 32/4 = 8 = 2 (W/L)7/(W/L)5 = 2 x 32/8.  Systematic offset < 0.5 mV.
+.subckt fulcrum_ota vdd vss inp inn out ibias
+* bias mirror
+XM8_0 ibias ibias vss vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XM8_1 ibias ibias vss vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XM5_0 tail  ibias vss vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XM5_1 tail  ibias vss vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XM5_2 tail  ibias vss vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XM5_3 tail  ibias vss vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+* input pair (the diode-side device's gate is the inverting input)
+XM1_0 n1 inn tail vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XM1_1 n1 inn tail vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XM1_2 n1 inn tail vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XM1_3 n1 inn tail vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XM1_4 n1 inn tail vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XM1_5 n1 inn tail vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XM1_6 n1 inn tail vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XM1_7 n1 inn tail vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XM2_0 n2 inp tail vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XM2_1 n2 inp tail vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XM2_2 n2 inp tail vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XM2_3 n2 inp tail vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XM2_4 n2 inp tail vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XM2_5 n2 inp tail vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XM2_6 n2 inp tail vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XM2_7 n2 inp tail vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+* active load
+XM3_0 n1 n1 vdd vdd sky130_fd_pr__pfet_01v8_lvt W=2 L=2 nf=1 m=1
+XM3_1 n1 n1 vdd vdd sky130_fd_pr__pfet_01v8_lvt W=2 L=2 nf=1 m=1
+XM3_2 n1 n1 vdd vdd sky130_fd_pr__pfet_01v8_lvt W=2 L=2 nf=1 m=1
+XM3_3 n1 n1 vdd vdd sky130_fd_pr__pfet_01v8_lvt W=2 L=2 nf=1 m=1
+XM4_0 n2 n1 vdd vdd sky130_fd_pr__pfet_01v8_lvt W=2 L=2 nf=1 m=1
+XM4_1 n2 n1 vdd vdd sky130_fd_pr__pfet_01v8_lvt W=2 L=2 nf=1 m=1
+XM4_2 n2 n1 vdd vdd sky130_fd_pr__pfet_01v8_lvt W=2 L=2 nf=1 m=1
+XM4_3 n2 n1 vdd vdd sky130_fd_pr__pfet_01v8_lvt W=2 L=2 nf=1 m=1
+* second stage
+XM6_0 out n2    vdd vdd sky130_fd_pr__pfet_01v8_lvt W=4 L=1 nf=1 m=1
+XM6_1 out n2    vdd vdd sky130_fd_pr__pfet_01v8_lvt W=4 L=1 nf=1 m=1
+XM6_2 out n2    vdd vdd sky130_fd_pr__pfet_01v8_lvt W=4 L=1 nf=1 m=1
+XM6_3 out n2    vdd vdd sky130_fd_pr__pfet_01v8_lvt W=4 L=1 nf=1 m=1
+XM6_4 out n2    vdd vdd sky130_fd_pr__pfet_01v8_lvt W=4 L=1 nf=1 m=1
+XM6_5 out n2    vdd vdd sky130_fd_pr__pfet_01v8_lvt W=4 L=1 nf=1 m=1
+XM6_6 out n2    vdd vdd sky130_fd_pr__pfet_01v8_lvt W=4 L=1 nf=1 m=1
+XM6_7 out n2    vdd vdd sky130_fd_pr__pfet_01v8_lvt W=4 L=1 nf=1 m=1
+XM7_0 out ibias vss vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XM7_1 out ibias vss vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XM7_2 out ibias vss vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XM7_3 out ibias vss vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XM7_4 out ibias vss vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XM7_5 out ibias vss vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XM7_6 out ibias vss vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XM7_7 out ibias vss vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XM7_8 out ibias vss vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XM7_9 out ibias vss vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XM7_10 out ibias vss vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XM7_11 out ibias vss vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XM7_12 out ibias vss vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XM7_13 out ibias vss vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XM7_14 out ibias vss vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XM7_15 out ibias vss vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+* Miller compensation with nulling resistor
+XRZ n2 nz vss sky130_fd_pr__res_high_po_0p35 L=6 mult=1
+XCC nz out sky130_fd_pr__cap_mim_m3_1 W=22 L=22 mult=1
+* dummies: input rows (S=D=tail, gate off), bias rows and PMOS rows (all on the rail)
+XMDI_0 tail vss tail vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XMDI_1 tail vss tail vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XMDI_2 tail vss tail vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XMDI_3 tail vss tail vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XMDN_0 vss vss vss vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XMDN_1 vss vss vss vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XMDN_2 vss vss vss vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XMDN_3 vss vss vss vss sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1 m=1
+XMDL_0 vdd vdd vdd vdd sky130_fd_pr__pfet_01v8_lvt W=2 L=2 nf=1 m=1
+XMDL_1 vdd vdd vdd vdd sky130_fd_pr__pfet_01v8_lvt W=2 L=2 nf=1 m=1
+XMD6_0 vdd vdd vdd vdd sky130_fd_pr__pfet_01v8_lvt W=4 L=1 nf=1 m=1
+XMD6_1 vdd vdd vdd vdd sky130_fd_pr__pfet_01v8_lvt W=4 L=1 nf=1 m=1
+.ends fulcrum_ota
