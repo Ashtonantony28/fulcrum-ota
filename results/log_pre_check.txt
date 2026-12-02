@@ -16,10 +16,10 @@
 | PSRR+ at DC (all corners) | >= 50 dB | 66.9 dB | yes |
 | Power (typ) | <= 300 uW | 197 uW | yes |
 | Power (all corners) | <= 400 uW | 219 uW | yes |
-| Offset 3-sigma (Monte Carlo) | <= 9 mV | 13 mV | NO |
+| Offset 3-sigma (Monte Carlo) | <= 9 mV | 4.93 mV | yes |
 | Output swing low (typ) | <= 0.3 V | 0.245 V | yes |
 | Output swing high (typ) | >= 1.35 V | 1.39 V | yes |
 | Output swing low (all corners) | <= 0.35 V | 0.348 V | yes |
 | Output headroom to VDD (all corners) | <= 0.5 V | 0.467 V | yes |
 
-1 spec(s) failing
+0 spec(s) failing

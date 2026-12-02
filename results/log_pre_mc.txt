@@ -1,0 +1,1 @@
+  offset mean -0.200 mV  sigma 1.645 mV  3sigma 4.93 mV  (n=200)

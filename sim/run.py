@@ -48,10 +48,13 @@ def cmd_typ(netlist):
 def _corner_job(args):
     corner, temp, vdd, netlist = args
     c = F.Cond(corner=corner, temp=temp, vdd=vdd, netlist=netlist)
-    try:
-        r = F.summarize(c)
-    except Exception as e:  # keep the sweep going, record the failure
-        r = {"error": str(e)[:200]}
+    r = {}
+    for attempt in range(3):  # ngspice occasionally dies under parallel load; retry before giving up
+        try:
+            r = F.summarize(c)
+            break
+        except Exception as e:  # keep the sweep going, record the failure
+            r = {"error": f"attempt {attempt + 1}: {str(e)[:200]}"}
     r.update(corner=corner, temp=temp, vdd=vdd)
     return r
 
@@ -60,7 +63,8 @@ def cmd_corners(netlist):
     jobs = [(c, t, v, netlist) for c, t, v in itertools.product(CORNERS, TEMPS, VDDS)]
     with ProcessPoolExecutor() as ex:
         rows = list(ex.map(_corner_job, jobs))
-    keys = ["corner", "temp", "vdd"] + [k for k in rows[0] if k not in ("corner", "temp", "vdd")]
+    ok = next(r for r in rows if "error" not in r)
+    keys = ["corner", "temp", "vdd"] + [k for k in ok if k not in ("corner", "temp", "vdd")] + ["error"]
     with open(RES / f"{netlist}_corners.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=keys, extrasaction="ignore")
         w.writeheader()
@@ -74,6 +78,24 @@ def cmd_corners(netlist):
     errs = [r for r in rows if "error" in r]
     print(f"  {len(rows)} corners, {len(errs)} failed to simulate")
     return rows
+
+
+def cmd_fill(netlist):
+    """Re-run only the corners that have no result in <netlist>_corners.csv (e.g. after an interrupted sweep)."""
+    p = RES / f"{netlist}_corners.csv"
+    rows = list(csv.DictReader(open(p)))
+    todo = [i for i, r in enumerate(rows) if not r.get("ugf_hz")]
+    jobs = [(rows[i]["corner"], int(rows[i]["temp"]), float(rows[i]["vdd"]), netlist) for i in todo]
+    with ProcessPoolExecutor() as ex:
+        new = list(ex.map(_corner_job, jobs))
+    keys = list(rows[0].keys()) + ([] if "error" in rows[0] else ["error"])
+    for i, r in zip(todo, new):
+        rows[i] = {k: r.get(k, "") for k in keys}
+    with open(p, "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=keys, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+    print(f"  re-ran {len(todo)} corner(s), {sum('error' in r for r in new)} still failing")
 
 
 def _mc_job(args):
@@ -107,7 +129,7 @@ def _load(netlist):
         out["typ"] = json.loads(p.read_text())
     p = RES / f"{netlist}_corners.csv"
     if p.exists():
-        out["corners"] = [{k: (float(v) if k != "corner" else v) for k, v in r.items() if v != ""}
+        out["corners"] = [{k: (float(v) if k not in ("corner", "error") else v) for k, v in r.items() if v != ""}
                           for r in csv.DictReader(open(p))]
     p = RES / f"{netlist}_mc.csv"
     if p.exists():
@@ -130,6 +152,11 @@ def cmd_check(netlist):
             val = data["typ"][key] * scale
         elif src == "corners":
             vals = [r[key] * scale for r in data["corners"] if key in r]
+            missing = len(data["corners"]) - len(vals)
+            if missing:  # a corner that did not simulate is a failure, not a skip
+                lines.append(f"| {s['name']} | {op_} {lim} {s['unit']} | {missing} corner(s) missing | NO |")
+                fails += 1
+                continue
             val = min(vals) if op_ == ">=" else max(vals)
         elif src == "mc":
             vals = [r[key] for r in data["mc"]]
@@ -194,7 +221,7 @@ def cmd_plots():
             rs = [r for r in d["corners"] if r["corner"] == c and "ugf_hz" in r]
             ax.scatter([r["ugf_hz"] / 1e6 for r in rs], [r["pm_deg"] for r in rs], s=28, color=cols[c], label=c)
         if have_post and "corners" in _load("post"):
-            rs = _load("post")["corners"]
+            rs = [r for r in _load("post")["corners"] if "ugf_hz" in r]
             ax.scatter([r["ugf_hz"] / 1e6 for r in rs], [r["pm_deg"] for r in rs], s=40, facecolors="none",
                        edgecolors="#6b7280", label="post-layout")
         ax.axvline(8, color="#9ca3af", ls=":"); ax.axhline(45, color="#9ca3af", ls=":")
@@ -215,7 +242,7 @@ def cmd_plots():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["typ", "corners", "mc", "check", "plots", "all"])
+    ap.add_argument("cmd", choices=["typ", "corners", "fill", "mc", "check", "plots", "all"])
     ap.add_argument("--netlist", default="pre", choices=["pre", "post"])
     ap.add_argument("-n", type=int, default=200)
     a = ap.parse_args()
@@ -228,6 +255,8 @@ def main():
         cmd_mc(a.netlist, a.n)
     if a.cmd in ("check", "all"):
         sys.exit(1 if cmd_check(a.netlist) else 0)
+    if a.cmd == "fill":
+        cmd_fill(a.netlist)
     if a.cmd == "plots":
         cmd_plots()
 
